@@ -18,5 +18,5 @@ public:
 	void showPlayerCaravans() const;
 	int chooseCardHand();
 	int chooseCardCaravan(Caravan& targetCaravan);
-	void playCard();
+	void playCard(Player& opponent);
 };

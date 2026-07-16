@@ -13,7 +13,7 @@ private:
 	int caravanValue;
 public:
 	Caravan();
-	size_t caravanSize() const;
+	int caravanSize() const;
 	Card* getCard(int index);
 	void showCaravan() const;
 	void showSequence() const;

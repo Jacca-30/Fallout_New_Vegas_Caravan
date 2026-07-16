@@ -3,6 +3,7 @@
 #include <vector>
 
 class Caravan;
+class Player;
 
 class Card {
 protected:
@@ -11,7 +12,8 @@ protected:
 public:
     Card(int v, char s);
     virtual void showCard() = 0;
-    virtual void effect(Caravan& caravan, int index) = 0;
+    virtual void effect(Caravan& caravan, int index) {};
+    virtual void effect(Player& player, Player& opponent, Card* targetCard) {};
     char getSuit() const;
     int getValue() const;
 };
@@ -68,5 +70,5 @@ class JokerCard : public Card {
 public:
     JokerCard(char s);
     void showCard() override;
-    void effect(Caravan& caravan, int index) override;
+    void effect(Player& player, Player& opponent, Card* targetCard) override;
 };

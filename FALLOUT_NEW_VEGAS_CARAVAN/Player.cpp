@@ -41,7 +41,7 @@ int Player::chooseCardCaravan(Caravan& targetCaravan) {
 	return num;
 }
 
-void Player::playCard() {
+void Player::playCard(Player& opponent) {
 	int num = chooseCardHand();
 	Card* peekedCard = hand.peekCard(num);
 	std::cout << "Card you chose: ";
@@ -79,9 +79,14 @@ void Player::playCard() {
 				card->effect(targetCaravan, index);
 			}
 			else if (dynamic_cast<QueenCard*>(card.get())) {
-				index = static_cast<int>(targetCaravan.caravanSize());
+				index = targetCaravan.caravanSize();
 				card->effect(targetCaravan, index);
 				targetCaravan.addFaceCard(move(card), index);
+			}
+			else if (dynamic_cast<JokerCard*>(card.get())) {
+				index = chooseCardCaravan(targetCaravan);
+				Card* targetCard = targetCaravan.getCard(index - 1);
+				card->effect(*this, opponent, targetCard);
 			}
 			else {
 				index = chooseCardCaravan(targetCaravan);

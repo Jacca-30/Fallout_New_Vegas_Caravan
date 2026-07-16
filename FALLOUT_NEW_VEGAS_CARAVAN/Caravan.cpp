@@ -30,7 +30,7 @@ int Caravan::valueOfCaravan() const {
 	return caravanValue;
 }
 
-size_t Caravan::caravanSize() const {
+int Caravan::caravanSize() const {
 	return caravan.size();
 }
 
