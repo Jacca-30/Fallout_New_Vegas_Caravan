@@ -97,38 +97,8 @@ void JokerCard::showCard()
 }
 void JokerCard::effect(Player& player, Player& opponent, Card* targetCard)
 {
-    if (targetCard->getValue() == 1) { // Ace card, so it removes the cards that has same suit as Ace card from the table
-        char targetSuit = targetCard->getSuit();
-
-        for (int i = 0; i < 3; ++i)
-            for (int j = player.caravans[i].caravanSize()-1; j >= 0; --j) {
-                if (player.caravans[i].getCard(j)->getSuit() == targetSuit) {
-                    player.caravans[i].removeCard(j);
-                }
-            }
-
-        for (int i = 0; i < 3; ++i)
-            for (int j = opponent.caravans[i].caravanSize()-1; j >= 0; --j) {
-                if (opponent.caravans[i].getCard(j)->getSuit() == targetSuit) {
-                    opponent.caravans[i].removeCard(j);
-                }
-            }
-    }
-    else { // Numeric card, so it removes the numeric cards of the same value as target from the table
-        int targetValue = targetCard->getValue();
-
-        for (int i = 0; i < 3; ++i)
-            for (int j = player.caravans[i].caravanSize()-1; j >= 0; --j) {
-                if (player.caravans[i].getCard(j)->getValue() == targetValue) {
-                    player.caravans[i].removeCard(j);
-                }
-            }
-
-        for (int i = 0; i < 3; ++i)
-            for (int j = opponent.caravans[i].caravanSize()-1; j >= 0; --j) {
-                if (opponent.caravans[i].getCard(j)->getValue() == targetValue) {
-                    opponent.caravans[i].removeCard(j);
-                }
-            }
+    for (int i = 0; i < 3; i++) {
+        player.caravans[i].removeCards(targetCard);
+        opponent.caravans[i].removeCards(targetCard);
     }
 }

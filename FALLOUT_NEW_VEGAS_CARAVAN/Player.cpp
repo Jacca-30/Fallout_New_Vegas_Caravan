@@ -87,6 +87,7 @@ void Player::playCard(Player& opponent) {
 				index = chooseCardCaravan(targetCaravan);
 				Card* targetCard = targetCaravan.getCard(index - 1);
 				card->effect(*this, opponent, targetCard);
+				targetCaravan.addFaceCard(move(card), index);
 			}
 			else {
 				index = chooseCardCaravan(targetCaravan);

@@ -3,6 +3,7 @@
 #include "Card.h"
 
 class Hand;
+class Player;
 
 class Caravan {
 private:
@@ -25,4 +26,5 @@ public:
 	void removeCard(int index); // Jack
 	void changeSequence(); // Queen
 	void validateStack(int index);
+	void removeCards(Card* targetCard); // Joker
 };
