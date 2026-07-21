@@ -10,10 +10,10 @@ private:
 	std::vector<std::unique_ptr<Card>> caravan;
 	bool isDescending;
 	char caravanSuit;
-	bool caravanStatus; // 0 - not sold, 1 - sold
 	int caravanValue;
 public:
 	Caravan();
+	bool isSold() const;
 	int caravanSize() const;
 	Card* getCard(int index);
 	void showCaravan() const;

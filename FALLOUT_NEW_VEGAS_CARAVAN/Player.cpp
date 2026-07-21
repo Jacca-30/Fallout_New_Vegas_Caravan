@@ -1,7 +1,10 @@
 #include "Player.h"
 #include <iostream>
 
-Player::Player(const std::string& name): name(name), deck(), hand(deck) {}
+Player::Player(): deck(), hand(deck) {
+	std::cout << "Type your nickname: ";
+	std::cin >> name;
+}
 
 void Player::showPlayerDeck() const {
 	deck.showDeck();
@@ -19,6 +22,24 @@ void Player::showPlayerCaravans() const {
 	}
 }
 
+std::string Player::getPlayerName() {
+	return this->name;
+}
+
+Player& Player::chooseTargetPlayer(Player& opponent) {
+	int side;
+	std::cout << "Choose whose Caravans to modify (1 - yours, 2 - opponents)" << std::endl;
+	std::cin >> side;
+	while (side != 1 && side != 2) {
+		std::cout << "Invalid action. Choose whose Caravan to modify (1-2)" << std::endl;
+		std::cin >> side;
+	}
+	if (side == 2) {
+		return opponent;
+	}
+	return *this;
+}
+
 int Player::chooseCardHand() {
 	int num;
 	std::cout << "Choose the card (1-8): ";
@@ -28,6 +49,29 @@ int Player::chooseCardHand() {
 		std::cin >> num;
 	}
 	return num;
+}
+
+int Player::chooseAction() {
+	int action;
+	std::cout << "Choose the action (1-2)" << std::endl;
+	std::cout << "1 - Discard card; 2 - Play on Caravan" << std::endl;
+	std::cin >> action;
+	while (action != 1 && action != 2) {
+		std::cout << "Invalid action. Choose the action (1-2)" << std::endl;
+		std::cin >> action;
+	}
+	return action;
+}
+
+int Player::chooseCaravan() {
+	int caravanIndex;
+	std::cout << "Choose a caravan (1-3): ";
+	std::cin >> caravanIndex;
+	while (caravanIndex < 1 || caravanIndex > 3) {
+		std::cout << "Invalid caravan. Choose a caravan (1-3): ";
+		std::cin >> caravanIndex;
+	}
+	return caravanIndex;
 }
 
 int Player::chooseCardCaravan(Caravan& targetCaravan) {
@@ -42,31 +86,20 @@ int Player::chooseCardCaravan(Caravan& targetCaravan) {
 }
 
 void Player::playCard(Player& opponent) {
+	Player& targetPlayer = chooseTargetPlayer(opponent);
 	int num = chooseCardHand();
 	Card* peekedCard = hand.peekCard(num);
 	std::cout << "Card you chose: ";
 	peekedCard->showCard();
-	std::cout << "Choose the action (1-2)" << std::endl;
-	std::cout << "1 - Discard card; 2 - Play on Caravan" << std::endl;
-	int action;
-	std::cin >> action;
-	while (action != 1 && action != 2) {
-		std::cout << "Invalid action. Choose the action (1-2)" << std::endl;
-		std::cin >> action;
-	}
+	int action = chooseAction();
 	if (action == 1) {
 		hand.removeCard(num);
 		std::cout << "Card discarded." << std::endl;
+		hand.fillHand(deck);
 	}
 	else if(action == 2) {
-		int caravanIndex;
-		std::cout << "Choose a caravan (1-3): ";
-		std::cin >> caravanIndex;
-		while (caravanIndex < 1 || caravanIndex > 3) {
-			std::cout << "Invalid caravan. Choose a caravan (1-3): ";
-			std::cin >> caravanIndex;
-		}
-		Caravan& targetCaravan = caravans[caravanIndex - 1];
+		int caravanIndex = chooseCaravan();
+		Caravan& targetCaravan = targetPlayer.caravans[caravanIndex - 1];
 		if (targetCaravan.canAcceptCard(*peekedCard)) {
 			std::unique_ptr<Card> card = hand.drawCard(num);
 			int index = -1;
@@ -95,9 +128,11 @@ void Player::playCard(Player& opponent) {
 				targetCaravan.addFaceCard(move(card), index);
 			}
 			std::cout << "Card played on Caravan " << caravanIndex << "." << std::endl;
+			hand.fillHand(deck);
 		}
 		else {
 			std::cout << "Invalid move. Card remains in hand." << std::endl;
+			playCard(opponent);
 		}
 	}
 }

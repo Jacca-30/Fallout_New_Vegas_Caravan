@@ -19,7 +19,7 @@ void ValueCard::showAttachedFaceCards() const {
         card->showCard();
     }
 }
-std::vector<std::unique_ptr<Card>>& ValueCard::getFaceCards() {
+const std::vector<std::unique_ptr<Card>>& ValueCard::getFaceCards() const {
     return attachedFaceCards;
 }
 void ValueCard::attachFaceCard(std::unique_ptr<Card> card) {

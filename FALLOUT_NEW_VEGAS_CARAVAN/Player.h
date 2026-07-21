@@ -9,14 +9,18 @@ class Player {
 private:
 	Deck deck;
 	Hand hand;
-	const std::string name;
+	std::string name;
 public:
 	Caravan caravans[3];
-	Player(const std::string& name);
+	Player();
 	void showPlayerDeck() const;
 	void showPlayerHand() const;
 	void showPlayerCaravans() const;
+	std::string getPlayerName();
+	Player& chooseTargetPlayer(Player& opponent);
 	int chooseCardHand();
+	int chooseAction();
+	int chooseCaravan();
 	int chooseCardCaravan(Caravan& targetCaravan);
 	void playCard(Player& opponent);
 };

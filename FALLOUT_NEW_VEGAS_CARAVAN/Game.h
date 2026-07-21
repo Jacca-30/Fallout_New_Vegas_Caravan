@@ -6,7 +6,9 @@ private:
 	Player player1;
 	Player player2;
 public:
-	Game(const std::string& name1, const std::string& name2) : player1(name1), player2(name2) {}
+	Game();
 	void gameFlow();
-	void gameState();
+	void playerTurn(Player& player, Player& opponent) const;
+	bool determineWinner();
+	void endGame(Player& winner, Player& loser) const;
 };

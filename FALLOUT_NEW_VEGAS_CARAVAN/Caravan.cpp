@@ -3,11 +3,15 @@
 #include "Player.h"
 #include <iostream>
 
-Caravan::Caravan(): isDescending(false), caravanSuit('_'), caravanStatus(false), caravanValue(0) {}
+Caravan::Caravan(): isDescending(false), caravanSuit('_'), caravanValue(0) {}
 
 Card* Caravan::getCard(int index) {
     Card* cardPtr = caravan[index].get();
     return cardPtr;
+}
+
+bool Caravan::isSold() const {
+    return caravanValue > 20 && caravanValue < 27;
 }
 
 void Caravan::showCaravan() const {
@@ -54,7 +58,6 @@ bool Caravan::canAcceptCard(Card& card) {
         return card.getValue() >= 1;
     }
     else if (caravanSize() == 1) {
-        if (card.getValue() < 1) return false;
         Card* firstCard = caravan[0].get();
         if (firstCard->getValue() == card.getValue()) return false;
         isDescending = firstCard->getValue() > card.getValue();

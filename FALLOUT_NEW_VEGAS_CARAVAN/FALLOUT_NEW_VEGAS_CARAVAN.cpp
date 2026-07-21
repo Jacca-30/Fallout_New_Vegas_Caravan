@@ -1,11 +1,10 @@
 #include <iostream>
-#include <memory>
 #include "Game.h"
 
 using namespace std;
 
 int main() {
-    Game game("Lolek", "Bolek");
+    Game game;
     game.gameFlow();
     
     return 0;
