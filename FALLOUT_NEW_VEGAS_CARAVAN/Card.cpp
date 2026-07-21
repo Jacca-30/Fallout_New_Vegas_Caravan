@@ -1,6 +1,7 @@
 #include <iostream>
 #include "Card.h"
 #include "Caravan.h"
+#include "Player.h"
 
 Card::Card(int v, char s) : value(v), suit(s) {}
 
@@ -18,7 +19,7 @@ void ValueCard::showAttachedFaceCards() const {
         card->showCard();
     }
 }
-std::vector<std::unique_ptr<Card>>& ValueCard::getFaceCards() {
+const std::vector<std::unique_ptr<Card>>& ValueCard::getFaceCards() const {
     return attachedFaceCards;
 }
 void ValueCard::attachFaceCard(std::unique_ptr<Card> card) {
@@ -94,7 +95,10 @@ void JokerCard::showCard()
 {
     std::cout << "Joker" << " of just " << suit << std::endl;
 }
-void JokerCard::effect(Caravan& caravan, int index)
+void JokerCard::effect(Player& player, Player& opponent, Card* targetCard)
 {
-
+    for (int i = 0; i < 3; i++) {
+        player.caravans[i].removeCards(targetCard);
+        opponent.caravans[i].removeCards(targetCard);
+    }
 }

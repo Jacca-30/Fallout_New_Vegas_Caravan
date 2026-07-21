@@ -3,6 +3,7 @@
 #include <vector>
 
 class Caravan;
+class Player;
 
 class Card {
 protected:
@@ -11,7 +12,9 @@ protected:
 public:
     Card(int v, char s);
     virtual void showCard() = 0;
-    virtual void effect(Caravan& caravan, int index) = 0;
+    virtual void effect(Caravan& caravan, int index) {};
+    virtual void effect(Player& player, Player& opponent, Card* targetCard) {};
+    virtual ~Card() = default;
     char getSuit() const;
     int getValue() const;
 };
@@ -23,7 +26,7 @@ protected:
 public:
     ValueCard(int v, char s);
     void attachFaceCard(std::unique_ptr<Card> card);
-    std::vector<std::unique_ptr<Card>>& getFaceCards();
+    const std::vector<std::unique_ptr<Card>>& getFaceCards() const;
     void showAttachedFaceCards() const;
     void addBonus();
     int getBonus() const;
@@ -68,5 +71,5 @@ class JokerCard : public Card {
 public:
     JokerCard(char s);
     void showCard() override;
-    void effect(Caravan& caravan, int index) override;
+    void effect(Player& player, Player& opponent, Card* targetCard) override;
 };

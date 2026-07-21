@@ -3,11 +3,15 @@
 #include "Player.h"
 #include <iostream>
 
-Caravan::Caravan(): isDescending(false), caravanSuit('_'), caravanStatus(false), caravanValue(0) {}
+Caravan::Caravan(): isDescending(false), caravanSuit('_'), caravanValue(0) {}
 
 Card* Caravan::getCard(int index) {
     Card* cardPtr = caravan[index].get();
     return cardPtr;
+}
+
+bool Caravan::isSold() const {
+    return caravanValue > 20 && caravanValue < 27;
 }
 
 void Caravan::showCaravan() const {
@@ -30,8 +34,8 @@ int Caravan::valueOfCaravan() const {
 	return caravanValue;
 }
 
-size_t Caravan::caravanSize() const {
-	return caravan.size();
+int Caravan::caravanSize() const {
+	return static_cast<int>(caravan.size());
 }
 
 void Caravan::addNumberCard(std::unique_ptr<Card> card) {
@@ -54,7 +58,6 @@ bool Caravan::canAcceptCard(Card& card) {
         return card.getValue() >= 1;
     }
     else if (caravanSize() == 1) {
-        if (card.getValue() < 1) return false;
         Card* firstCard = caravan[0].get();
         if (firstCard->getValue() == card.getValue()) return false;
         isDescending = firstCard->getValue() > card.getValue();
@@ -113,4 +116,31 @@ void Caravan::removeCard(int index) {
 
 void Caravan::changeSequence() {
     this->isDescending = !(isDescending);
+}
+
+void Caravan::removeCards(Card* targetCard) {
+    if (targetCard->getValue() == 1) { // Ace card, so it removes the cards that has same suit as Ace card from the table
+        char targetSuit = targetCard->getSuit();
+
+        for (int j = caravanSize() - 1; j >= 0; --j) {
+            if (getCard(j) == targetCard) {
+                continue;
+            }
+            else if (getCard(j)->getSuit() == targetSuit) {
+                removeCard(j);
+            }
+        }
+    }
+    else { // Numeric card, so it removes the numeric cards of the same value as target from the table
+        int targetValue = targetCard->getValue();
+
+        for (int j = caravanSize() - 1; j >= 0; --j) {
+            if (getCard(j) == targetCard) {
+                continue;
+            }
+            if (getCard(j)->getValue() == targetValue) {
+                removeCard(j);
+            }
+        }
+    }
 }

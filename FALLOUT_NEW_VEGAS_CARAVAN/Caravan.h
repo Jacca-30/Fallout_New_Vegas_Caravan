@@ -3,17 +3,18 @@
 #include "Card.h"
 
 class Hand;
+class Player;
 
 class Caravan {
 private:
 	std::vector<std::unique_ptr<Card>> caravan;
 	bool isDescending;
 	char caravanSuit;
-	bool caravanStatus; // 0 - not sold, 1 - sold
 	int caravanValue;
 public:
 	Caravan();
-	size_t caravanSize() const;
+	bool isSold() const;
+	int caravanSize() const;
 	Card* getCard(int index);
 	void showCaravan() const;
 	void showSequence() const;
@@ -25,4 +26,5 @@ public:
 	void removeCard(int index); // Jack
 	void changeSequence(); // Queen
 	void validateStack(int index);
+	void removeCards(Card* targetCard); // Joker
 };
