@@ -1,45 +1,102 @@
-A C++ CLI implementation of the Caravan card game from Fallout: New Vegas.
+# Fallout: New Vegas Caravan (C++ CLI)
 
-This project recreates the Caravan card game mechanics, including:
+A C++ command-line implementation of the Caravan card game from *Fallout: New Vegas*.
 
-- Card representation
-- Deck shuffling
-- Turn-based gameplay
-- Scoring system for Caravan and Player scores
+This project recreates the core mechanics of Caravan, including:
 
-This project was created to practice object-oriented design using C++.
+* Card representation and effects
+* Deck creation and shuffling
+* Turn-based gameplay
+* Caravan management and validation
+* Scoring system for players and caravans
 
-Classes and their responsibilities:
+The project was created to practice object-oriented design, game logic implementation using C++.
 
-- Card:
-  - Holds data about cards' value and face, calls effects on Caravan.
-  - Two types of cards:
-    - Value (Numerical 1-10; Ace): add value to the Caravan using their own numerical value. Also act as a container for effect cards.
-    - Face (Jack, Queen, King, Joker): used on Value cards, calls effects on Caravan.  
-- Deck:
-  - Creates a deck of 54 cards.
-  - Shuffles cards.
-  - Draws cards to the Players' hand.  
-- Hand:
-  - Holds 8 cards.
-  - Draws cards to the Caravan.
-  - Can remove card by players' choice.
-  - Adds cards from the deck.
-- Caravan:
-  - Holds 3 Caravans.
-  - Executes face card effects.
-  - Checks if Caravan is sold.
-  - Calculates Caravans' value.
-  - Holds the game logic and rules:
-    - The caravans' order is determined after 2nd placed value card.
-    - Face cards can be used only on value cards.
-  - Validates the correctness of Caravan:
-    - All value cards go either in ascending or descending order.
-    - Recalculates value of the Caravan.
-- Player
-  - Holds his own deck of cards, 3 Caravans and a hand.
-  - Makes moves on his own or enemys' Caravans using his hand cards.
-- Game
-  - Controls player turs.
-  - Determines the winner of the game by comparing opposing players' Caravans.
-  - Ends the game when winner is determined.
+## Classes and Responsibilities
+
+### Card
+
+Represents individual cards and their behavior.
+
+Two main card categories exist:
+
+**Value Cards**
+
+* Numerical cards (1-10) and Ace.
+* Add their numerical value to a Caravan.
+* Can act as hosts for face card effects.
+
+**Face Cards**
+
+* Jack, Queen, King, and Joker.
+* Applied to value cards to trigger special effects on a Caravan.
+
+---
+
+### Deck
+
+Responsible for card collection management.
+
+Responsibilities:
+
+* Creates a standard deck of 54 cards.
+* Stores and manages cards.
+* Shuffles cards.
+* Draws cards for players.
+
+---
+
+### Hand
+
+Represents a player's available cards.
+
+Responsibilities:
+
+* Holds up to 8 cards.
+* Allows players to select cards to play.
+* Adds new cards drawn from the deck.
+* Removes played cards.
+
+---
+
+### Caravan
+
+Represents one of the three caravans controlled by a player.
+
+Responsibilities:
+
+* Stores cards placed in the caravan.
+* Executes face card effects.
+* Determines whether a caravan has been sold.
+* Calculates caravan value.
+* Enforces Caravan rules:
+
+  * Caravan direction is determined after the second value card is placed.
+  * Value cards must follow either ascending or descending order.
+  * Face cards can only be attached to value cards.
+  * Caravan value is recalculated after every change.
+
+---
+
+### Player
+
+Represents a player in the game.
+
+Responsibilities:
+
+* Owns a deck, hand, and three caravans.
+* Performs moves using cards from their hand.
+* Can play cards on their own caravans or opponents' caravans.
+
+---
+
+### Game
+
+Controls the overall game flow.
+
+Responsibilities:
+
+* Manages player turns.
+* Coordinates interactions between players and caravans.
+* Determines the winner by comparing opposing caravans.
+* Ends the game when victory conditions are met.
