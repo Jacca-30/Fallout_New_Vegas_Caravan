@@ -97,6 +97,5 @@ Controls the overall game flow.
 Responsibilities:
 
 * Manages player turns.
-* Coordinates interactions between players and caravans.
 * Determines the winner by comparing opposing caravans.
 * Ends the game when victory conditions are met.
